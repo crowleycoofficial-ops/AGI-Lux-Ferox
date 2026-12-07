@@ -149,8 +149,8 @@ CORPUS = [
         "title":   "PURSUE Initiative — CognitiveWar v2.8 Analysis",
         "date":    "2026-05-30",
         "version": "v1",
-        "doi":     "10.5281/zenodo.19021444",
-        "record":  "19021444",
+        "doi":     None,  # rapprochement PURSUE non établi
+        "record":  None,
         "target":  "docs/L4_live/2026-05-30_pursue.pdf",
         "layer":   "L4",
         "epi":     "MESURÉ",
@@ -199,20 +199,20 @@ CORPUS = [
 ]
 
 
-def zenodo_url(record_id: str) -> str:
-    """Construit l'URL de téléchargement Zenodo à partir du record ID."""
+def zenodo_url(record_id: str, file_name: str = None) -> str:
+    """Résout uniquement un fichier PDF explicitement identifié, sans fallback."""
+    if not file_name or not file_name.lower().endswith(".pdf"):
+        print("  ⚠ nom de fichier PDF exact non renseigné")
+        return None
     api = f"https://zenodo.org/api/records/{record_id}"
     try:
         r = requests.get(api, timeout=15)
         r.raise_for_status()
         data = r.json()
         files = data.get("files", [])
-        pdf_files = [f for f in files if f.get("key", "").endswith(".pdf")]
-        if pdf_files:
-            return pdf_files[0]["links"]["self"]
-        # fallback : premier fichier
-        if files:
-            return files[0]["links"]["self"]
+        matches = [f for f in files if f.get("key") == file_name]
+        if len(matches) == 1:
+            return matches[0].get("links", {}).get("self")
     except Exception as e:
         print(f"  ⚠ Impossible de résoudre l'URL pour record {record_id}: {e}")
     return None
@@ -280,7 +280,7 @@ def main():
             print()
             continue
 
-        url = zenodo_url(record_id)
+        url = zenodo_url(record_id, item.get("file_name"))
         if not url:
             failed += 1
             print()
@@ -302,7 +302,7 @@ def main():
         for m in missing_records:
             print(f"    - [{m['date']}] {m['title'][:50]}")
         print("\n  → Va sur https://zenodo.org/search?q=lux+ferox")
-        print("    et renseigne le champ 'record' dans CORPUS (ligne ~XX de sync_zenodo.py)")
+        print("    et renseigne 'record' et 'file_name' dans CORPUS après vérification de la version.")
     print(f"{'='*60}\n")
 
 
