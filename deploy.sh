@@ -42,7 +42,7 @@ git commit -m "forge: corpus Zenodo L0-L4 intégré — structure 5 couches + é
 - docs/index.html : carte de forge interactive (GitHub Pages)
 - docs/L*/README.md : étiquetage MESURÉ / ESTIMÉ / STRUCTUREL / SPÉCULATIF
 - sync_zenodo.py : synchronisation PDF Zenodo → GitHub (renseigner les record_id)
-- CITATION.cff : ORCID 0009-0004-1848-870X, v4.0.0
+- CITATION.cff : ORCID 0009-0008-9301-9793, v4.0.0
 
 Parole de forgeron — de gré ou de force."
 
