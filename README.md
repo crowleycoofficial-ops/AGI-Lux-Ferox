@@ -162,4 +162,4 @@ python core/surprise.py
 Synthetic peer-review — direction humaine + collaboration adversariale multi-LLM (DeepSeek, Kimi, Grok, Claude) sous étiquetage épistémique explicite. Pas de peer review institutionnel. Pas de validation externe. Seulement : mesure, estimation, structure, spéculation.
 
 *François Mathieu — Lux Ferox Independent Research — Lyon, France*
-*ORCID : non renseigné (attribution à confirmer).*
+ORCID : [0009-0008-9301-9793](https://orcid.org/0009-0008-9301-9793).
